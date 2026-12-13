@@ -8,3 +8,6 @@ dist
 .agents/
 .windsurf/
 skills-lock.json
+
+# Docker local volume data
+postgres_data/

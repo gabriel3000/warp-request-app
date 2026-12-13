@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: warprequest
+      POSTGRES_PASSWORD: warprequest
+      POSTGRES_DB: warprequest
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      DATABASE_URL: postgresql://warprequest:warprequest@postgres:5432/warprequest
+      NODE_ENV: development
+    env_file:
+      - apps/api/.env
+    depends_on:
+      - postgres
+
+volumes:
+  postgres_data:

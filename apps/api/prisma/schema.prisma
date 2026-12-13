@@ -46,14 +46,36 @@ model Site {
 
 // A contact form belonging to a site
 model Form {
-  id        String   @id @default(cuid())
-  name      String
-  siteId    String
-  site      Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id                String   @id @default(cuid())
+  name              String
+  siteId            String
+  site              Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  notificationEmail String?  // where new submission emails are sent
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 
   submissions Submission[]
+  events      FormEvent[]
+}
+
+// Analytics events fired by the embedded form widget
+// impression   = form scrolled into view
+// field_focus  = visitor focused a field (shows engagement)
+// submit_start = submit button clicked
+// submit_ok    = submission accepted by the API
+model FormEvent {
+  id        String         @id @default(cuid())
+  formId    String
+  form      Form           @relation(fields: [formId], references: [id], onDelete: Cascade)
+  type      FormEventType
+  createdAt DateTime       @default(now())
+}
+
+enum FormEventType {
+  IMPRESSION
+  FIELD_FOCUS
+  SUBMIT_START
+  SUBMIT_OK
 }
 
 // A single contact form submission
