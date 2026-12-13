@@ -1,8 +1,11 @@
 node_modules
 dist
+
+# Never commit any .env files
 .env
-.env.local
+.env.*
 *.env
+*.env.*
 
 # Prisma AI coding agent skill files
 .agents/

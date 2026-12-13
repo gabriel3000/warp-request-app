@@ -1,6 +1,11 @@
 node_modules/
 dist/
+
+# Never commit any .env files
 .env
+.env.*
+*.env
+*.env.*
 
 /src/generated/prisma
 
