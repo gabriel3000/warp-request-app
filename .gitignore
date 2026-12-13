@@ -3,3 +3,8 @@ dist
 .env
 .env.local
 *.env
+
+# Prisma AI coding agent skill files
+.agents/
+.windsurf/
+skills-lock.json
