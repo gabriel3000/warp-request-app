@@ -1,7 +1,5 @@
-import { PrismaClient } from '../src/generated/prisma'
+import { prisma } from '../src/lib/prisma'
 import bcrypt from 'bcrypt'
-
-const prisma = new PrismaClient()
 
 async function main() {
   const passwordHash = await bcrypt.hash('password123', 12)
@@ -34,4 +32,4 @@ async function main() {
 
 main()
   .catch((e) => { console.error(e); process.exit(1) })
-  .finally(() => prisma.$disconnect())
+  .finally(() => prisma.$disconnect?.())
