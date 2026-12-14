@@ -13,8 +13,8 @@ async function main() {
       name: 'Demo User',
       sites: {
         create: {
-          name: 'Gloucester Boxing Club',
-          domain: 'thegloucesterboxingclub.com',
+          name: 'Acme Fitness',
+          domain: 'acmefitness.example',
           forms: {
             create: {
               name: 'Contact Form',

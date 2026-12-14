@@ -7,7 +7,7 @@ datasource db {
   provider = "postgresql"
 }
 
-// A client account (e.g. Gloucester Boxing Club)
+// A client account (e.g. Acme Fitness)
 model User {
   id           String   @id @default(cuid())
   email        String   @unique

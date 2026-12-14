@@ -9,7 +9,7 @@ export const LIMITS = {
 } as const
 
 // Deliberately permissive: one "@", something on each side, a dot in the
-// domain, no whitespace. Real verification happens when the club replies.
+// domain, no whitespace. Real verification happens when the business replies.
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export interface SubmissionInput {

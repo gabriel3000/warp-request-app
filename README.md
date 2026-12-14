@@ -7,8 +7,6 @@
 
 Small businesses usually stitch these together from several SaaS products, each with its own tracking scripts, cookie banners and monthly fees. WarpRequest is a single, self-hostable alternative: paste one snippet into your site and the messages land in your inbox and your dashboard. It's open source and free to self-host, with a hosted version at warprequest.com.
 
-It's being built alongside its first customer, **Gloucester Boxing Club**, starting with the contact form on their website.
-
 ---
 
 ## Status

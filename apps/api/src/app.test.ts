@@ -8,7 +8,7 @@ import { createRateLimiter } from './lib/rateLimit'
 import { createMemoryStore, serve } from './test/helpers'
 
 const DASHBOARD = 'http://localhost:5173'
-const CLUB = 'https://gloucesterboxingclub.com'
+const CLIENT_SITE = 'https://acmefitness.example'
 
 let server: Awaited<ReturnType<typeof serve>>
 const store = createMemoryStore([
@@ -16,7 +16,7 @@ const store = createMemoryStore([
     id: 'form_1',
     name: 'Contact Form',
     notificationEmail: null,
-    site: { name: 'Gloucester Boxing Club', domain: 'gloucesterboxingclub.com' },
+    site: { name: 'Acme Fitness', domain: 'acmefitness.example' },
     ownerId: 'user_1',
     submissions: [],
   },
@@ -44,15 +44,15 @@ describe('createApp', () => {
   it('lets the client site submit to its form with its own CORS origin', async () => {
     const res = await fetch(`${server.url}/api/forms/form_1/submit`, {
       method: 'POST',
-      headers: { Origin: CLUB, 'Content-Type': 'application/json' },
+      headers: { Origin: CLIENT_SITE, 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: 'A', email: 'a@example.com', message: 'Hi', 'cf-turnstile-response': 't' }),
     })
     expect(res.status).toBe(201)
-    expect(res.headers.get('access-control-allow-origin')).toBe(CLUB)
+    expect(res.headers.get('access-control-allow-origin')).toBe(CLIENT_SITE)
   })
 
   it('keeps dashboard routes behind auth with the dashboard-only CORS policy', async () => {
-    const res = await fetch(`${server.url}/api/forms`, { headers: { Origin: CLUB } })
+    const res = await fetch(`${server.url}/api/forms`, { headers: { Origin: CLIENT_SITE } })
     expect(res.status).toBe(401)
     expect(res.headers.get('access-control-allow-origin')).toBe(DASHBOARD)
   })
