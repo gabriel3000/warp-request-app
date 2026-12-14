@@ -6,6 +6,8 @@ dist
 .env.*
 *.env
 *.env.*
+# ...except committed templates, which hold placeholders only
+!.env.example
 
 # Prisma AI coding agent skill files
 .agents/

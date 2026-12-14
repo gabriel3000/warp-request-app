@@ -7,7 +7,10 @@
   ],
   "scripts": {
     "dev:api": "npm run dev --workspace=apps/api",
-    "dev:dashboard": "npm run dev --workspace=apps/dashboard"
+    "dev:dashboard": "npm run dev --workspace=apps/dashboard",
+    "typecheck": "npm run typecheck --workspace=apps/api --workspace=apps/dashboard",
+    "test": "npm test --workspace=apps/api",
+    "build": "npm run build --workspace=apps/api --workspace=apps/dashboard"
   },
   "engines": {
     "node": ">=20"
