@@ -1,0 +1,98 @@
+<!doctype html>
+<!--
+  Standalone demo of the embeddable WarpRequest contact form.
+
+  Try it locally:
+    1. Start Postgres and the API (see the README), then seed the database.
+    2. Log in to the dashboard, open Forms, and copy your form ID into FORM_ID below.
+    3. Serve this folder on port 8080, which the API allows via FORM_EXTRA_ORIGINS:
+         npx serve examples -l 8080
+    4. Open http://localhost:8080/contact-form.html
+
+  For a real site, copy the snippet from the dashboard's Forms page instead.
+  It comes pre-filled with your form ID, API URL and Turnstile site key.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact us</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 520px; margin: 3rem auto; padding: 0 1rem; color: #1a1d21; }
+    .warp-form { display: grid; gap: 1rem; }
+    .warp-form label { display: grid; gap: 0.25rem; font-weight: 500; }
+    .warp-form input, .warp-form textarea { font: inherit; padding: 0.6rem; border: 1px solid #d0d5dd; border-radius: 6px; }
+    .warp-form button { font: inherit; font-weight: 600; padding: 0.7rem; border: 0; border-radius: 6px; background: #b91c1c; color: #fff; cursor: pointer; }
+    .warp-form button:disabled { opacity: 0.6; }
+  </style>
+</head>
+<body>
+  <h1>Get in touch</h1>
+  <p>Questions about classes or memberships? Send us a message.</p>
+
+  <!-- ↓ Everything from here down is what the dashboard's embed code contains ↓ -->
+  <form id="warp-form" class="warp-form">
+    <label>Name
+      <input name="name" required maxlength="200" autocomplete="name">
+    </label>
+    <label>Email
+      <input name="email" type="email" required maxlength="254" autocomplete="email">
+    </label>
+    <label>Message
+      <textarea name="message" required maxlength="5000" rows="5"></textarea>
+    </label>
+
+    <!-- Spam trap: hidden from people, irresistible to bots. Leave it empty. -->
+    <div aria-hidden="true" style="position:absolute;left:-9999px">
+      <input name="website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <!-- Cloudflare's public test site key, which always passes. Use your own in production. -->
+    <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA"></div>
+    <button type="submit">Send message</button>
+    <p class="warp-form-status" role="status" aria-live="polite"></p>
+  </form>
+
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script>
+  (function () {
+    var API_URL = 'http://localhost:4000';
+    var FORM_ID = 'PASTE_YOUR_FORM_ID';
+
+    var form = document.getElementById('warp-form');
+    var status = form.querySelector('.warp-form-status');
+    var button = form.querySelector('button[type="submit"]');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      button.disabled = true;
+      status.textContent = 'Sending…';
+
+      fetch(API_URL + '/api/forms/' + FORM_ID + '/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            if (res.ok) {
+              form.reset();
+              status.textContent = 'Thanks! Your message has been sent.';
+            } else {
+              status.textContent = data.fields ? Object.values(data.fields).join(' ') : data.error;
+            }
+          });
+        })
+        .catch(function () {
+          status.textContent = 'Something went wrong. Please try again.';
+        })
+        .finally(function () {
+          button.disabled = false;
+          // Turnstile tokens are single-use; get a fresh one for the next attempt.
+          if (window.turnstile) window.turnstile.reset(form.querySelector('.cf-turnstile'));
+        });
+    });
+  })();
+  </script>
+</body>
+</html>
