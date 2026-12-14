@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { ProtectedRoute } from './components/ProtectedRoute'
+import { Layout } from './components/Layout'
 import { LoginPage } from './pages/LoginPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { SubmissionsPage } from './pages/SubmissionsPage'
@@ -15,11 +16,13 @@ export function App() {
 
         {/* All routes inside here require a logged-in user */}
         <Route element={<ProtectedRoute />}>
-          <Route path="/" element={<Navigate to="/dashboard" replace />} />
-          <Route path="/dashboard" element={<DashboardPage />} />
-          <Route path="/submissions" element={<SubmissionsPage />} />
-          <Route path="/forms" element={<FormsPage />} />
-          <Route path="/analytics" element={<AnalyticsPage />} />
+          <Route element={<Layout />}>
+            <Route path="/" element={<Navigate to="/dashboard" replace />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/submissions" element={<SubmissionsPage />} />
+            <Route path="/forms" element={<FormsPage />} />
+            <Route path="/analytics" element={<AnalyticsPage />} />
+          </Route>
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />
