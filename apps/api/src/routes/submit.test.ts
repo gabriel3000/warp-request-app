@@ -6,7 +6,7 @@ import { createMemoryStore, serve } from '../test/helpers'
 import type { Mailer } from '../lib/mailer'
 import type { SubmitResponse } from '@warp-request/types'
 
-const ORIGIN = 'https://gloucesterboxingclub.com'
+const ORIGIN = 'https://acmefitness.example'
 
 const validBody = {
   name: 'Rocky',
@@ -21,7 +21,7 @@ function setup(overrides: { notificationEmail?: string | null; limit?: number } 
       id: 'form_1',
       name: 'Contact Form',
       notificationEmail: overrides.notificationEmail === undefined ? 'coach@example.com' : overrides.notificationEmail,
-      site: { name: 'Gloucester Boxing Club', domain: 'gloucesterboxingclub.com' },
+      site: { name: 'Acme Fitness', domain: 'acmefitness.example' },
       ownerId: 'user_1',
       submissions: [],
     },
@@ -160,10 +160,10 @@ describe('CORS preflight', () => {
   it('allows the form’s own site', async () => {
     const res = await fetch(`${server.url}/api/forms/form_1/submit`, {
       method: 'OPTIONS',
-      headers: { Origin: 'https://www.gloucesterboxingclub.com', 'Access-Control-Request-Method': 'POST' },
+      headers: { Origin: 'https://www.acmefitness.example', 'Access-Control-Request-Method': 'POST' },
     })
     expect(res.status).toBe(204)
-    expect(res.headers.get('access-control-allow-origin')).toBe('https://www.gloucesterboxingclub.com')
+    expect(res.headers.get('access-control-allow-origin')).toBe('https://www.acmefitness.example')
     expect(res.headers.get('access-control-allow-methods')).toBe('POST')
   })
 

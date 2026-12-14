@@ -3,7 +3,6 @@
 Open-source, privacy-first toolkit for small businesses: contact form,
 submissions dashboard, booking scheduler, and consent-gated traffic analytics.
 Self-hostable for free; hosted for paying clients at warprequest.com.
-First customer: Gloucester Boxing Club.
 
 ## Stack
 - TypeScript everywhere

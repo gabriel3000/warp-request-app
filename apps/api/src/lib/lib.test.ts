@@ -67,7 +67,7 @@ describe('buildNotification', () => {
     const { subject } = buildNotification({
       to: 'a@b.co',
       formName: 'Contact',
-      siteName: 'Club',
+      siteName: 'Acme Fitness',
       name: 'Eve\r\nBcc: victim@example.com',
       email: 'eve@example.com',
       message: 'hi',

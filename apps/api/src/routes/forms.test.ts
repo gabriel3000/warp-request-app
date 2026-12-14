@@ -22,7 +22,7 @@ beforeEach(async () => {
       id: 'form_mine',
       name: 'Contact Form',
       notificationEmail: null,
-      site: { name: 'Gloucester Boxing Club', domain: 'gloucesterboxingclub.com' },
+      site: { name: 'Acme Fitness', domain: 'acmefitness.example' },
       ownerId: 'user_1',
       submissions,
     },
